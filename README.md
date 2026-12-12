@@ -22,3 +22,16 @@ A place for collaborative work through code, documented methods, and reviewable 
 ## Collaboration
 
 Use an issue in the relevant public repository to discuss a question or proposed improvement, or open a focused pull request with an explanation of the change. Keep private research materials, personal data, and credentials out of public contributions.
+
+
+## Central Java After Dark
+
+Explore the spatial patterns of nighttime light across Central Java.
+
+[![Central Java After Dark — May 2025 VIIRS nighttime radiance](https://raw.githubusercontent.com/kukodustudio/viirs-jateng-explorer/main/preview.png)](https://kukodustudio.github.io/viirs-jateng-explorer/)
+
+An interactive 3D visualization of May 2025 VIIRS nighttime radiance, presented through hexagonal aggregation. Explore the map, inspect local radiance values, and switch between linear and enhanced color scales to reveal both bright concentrations and subtler patterns of light.
+
+[Explore the map](https://kukodustudio.github.io/viirs-jateng-explorer/) · [View code & methods](https://github.com/kukodustudio/viirs-jateng-explorer#methods)
+
+May 2025 is one monthly observation, not an annual mean. The rights-cleared public-domain source uses a rectangular bounding-box extent around Central Java, including nearby areas and sea, not an administrative boundary. Hexagon height is area-weighted mean radiance with visual exaggeration, not population or building height; enhanced asinh changes color only.
