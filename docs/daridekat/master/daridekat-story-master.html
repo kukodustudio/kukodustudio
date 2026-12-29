@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>daridekat · Master IG Story</title>
+<style>
+:root{color-scheme:light;--paper:#f7f5ee;--ink:#242622;--gold:#b28a42}
+*{box-sizing:border-box}body{margin:0;background:#eae7df;color:var(--ink);font:15px/1.55 Arial,sans-serif}
+main{max-width:1240px;margin:auto;padding:30px;display:grid;grid-template-columns:380px 1fr;gap:40px;align-items:start}
+h1{font:32px/1.1 Georgia,serif;margin:0 0 12px}h2{font-size:15px;margin:0 0 12px}.intro{margin:0 0 24px;color:#625f57}
+.panel{background:var(--paper);padding:26px;border-radius:12px;border:1px solid #d4cebf}
+.fixed{padding:12px 14px;background:#eee7d7;border-left:3px solid var(--gold);font-size:13px;margin:0 0 22px}
+label{display:block;font-weight:600;margin:18px 0 7px}textarea,input[type=text],input[type=url]{font:inherit;display:block;width:100%;padding:10px 12px;border:1px solid #b7b0a0;border-radius:5px;background:#fffefa;color:var(--ink)}
+textarea{resize:vertical}input[type=file]{display:block;width:100%;font:13px Arial,sans-serif}small{display:block;color:#706d65;font-size:12px;margin-top:6px}
+button,.file-label{display:inline-block;font:600 14px/1.4 Arial,sans-serif;border:1px solid #8c713e;border-radius:6px;padding:11px 15px;background:transparent;color:var(--ink);cursor:pointer;text-align:center}
+button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink);width:100%;margin-top:18px}
+button:disabled{opacity:.45;cursor:not-allowed}button:hover:not(:disabled),.file-label:hover{box-shadow:0 0 0 2px #b28a4230}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.subtle{font-size:12px;padding:7px 10px}
+.preview{position:sticky;top:24px;text-align:center}.preview-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:#625f57;font-size:12px}
+#stage{max-width:480px;margin:auto;box-shadow:0 10px 40px #24262220;line-height:0;background:var(--paper)}
+#stage svg{width:100%;height:auto}#status{margin:16px 0 0;font-size:13px;min-height:40px}#status.error{color:#9d3028}
+details{margin-top:22px;border-top:1px solid #d4cebf;padding-top:16px}summary{cursor:pointer;font-weight:600}
+.file-label{margin:0}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);border:0}
+.guides-label{font-weight:400;display:flex;gap:6px;align-items:center;margin:0;font-size:12px}
+a{color:#745927}:focus-visible{outline:3px solid #b28a42;outline-offset:3px}
+@media(max-width:800px){main{grid-template-columns:1fr;padding:18px;gap:24px}.preview{position:static;grid-row:2}.panel{padding:20px}#stage{max-width:390px}}
+</style>
+</head>
+<body>
+<main>
+<section class="panel" aria-labelledby="page-title">
+<h1 id="page-title">Master Story<br>daridekat.</h1>
+<p class="intro">Ganti ceritanya. Identitasnya tetap.</p>
+<p class="fixed">🔒 Wordmark kiri dan ikon “d” kanan terkunci pada posisi standar. Tidak ada kontrol untuk memindahkan atau mengubah ukurannya.</p>
+<label for="title">Judul</label>
+<textarea id="title" rows="3" spellcheck="false">Belajar dari kota,
+peta, dan perjalanan.</textarea><small>Maksimal 3 baris. Enter untuk mengatur pemenggalan.</small>
+<label for="summary">Ringkasan</label>
+<textarea id="summary" rows="3">Cerita, pengamatan, dan hal-hal yang masih saya pelajari.</textarea><small>Sekitar 25 kata, maksimal 3 baris.</small>
+<label for="illustration">Ilustrasi</label>
+<input id="illustration" type="file" accept="image/png,image/jpeg,image/webp">
+<small>PNG, JPG, atau WebP, maksimal 12 MB. Gunakan ilustrasi tanpa logo dan teks; tampil utuh dalam area tetap 1080 × 500 px.</small>
+<div class="actions"><button id="clear-art" class="subtle" type="button">Hapus ilustrasi</button></div>
+<label for="credit">Kredit visual</label>
+<input id="credit" type="text" placeholder="Contoh: Ilustrasi AI · OpenAI" maxlength="100">
+<small>Isi sesuai sumber gambar. Kredit AI hanya untuk ilustrasi yang memang dibuat dengan AI.</small>
+<details>
+<summary>Teks pendukung &amp; sumber</summary>
+<label for="rubric">Rubrik</label><input id="rubric" type="text" value="SAMBIL BERJALAN" maxlength="60">
+<label for="cta">Ajakan membaca</label><input id="cta" type="text" value="Mari melihat lebih dekat." maxlength="100">
+<label for="address">Alamat yang tampil</label><input id="address" type="text" value="daridekat.wordpress.com" maxlength="100">
+<label for="source">URL artikel untuk stiker tautan</label><input id="source" type="url" value="https://daridekat.wordpress.com/">
+<small>Disimpan dalam proyek sebagai catatan; tidak dicetak pada ilustrasi. Tambahkan stiker tautan di Instagram setelah unggah.</small>
+</details>
+<p id="status" role="status" aria-live="polite"></p>
+<button id="export-png" type="button" class="primary" disabled>Unduh PNG · 1080 × 1920</button>
+<div class="actions">
+<button id="export-svg" type="button">Unduh SVG</button>
+<button id="save-project" type="button">Simpan proyek</button>
+<label class="file-label" for="load-project">Buka proyek</label><input id="load-project" class="sr" type="file" accept=".json,application/json">
+</div>
+<small>Folder master ini bekerja offline. Judul dan ringkasan diperiksa sebelum ekspor. PNG siap unggah memerlukan ilustrasi dan kredit.</small>
+</section>
+<section class="preview" aria-label="Pratinjau IG Story">
+<div class="preview-header"><span>MASTER 1080 × 1920</span><label class="guides-label"><input id="guides" type="checkbox">Panduan area</label></div>
+<div id="stage"></div>
+<small>Font master: Georgia &amp; Arial, sesuai fallback standar.<br>Panduan area tidak ikut diekspor.</small>
+</section>
+</main>
+<script src="assets/wordmark.js"></script>
+<script src="assets/icon-1.js"></script>
+<script src="assets/icon-2.js"></script>
+<script>
+'use strict';
+if(!window.DARIDEKAT_BRAND_PARTS?.wordmark || window.DARIDEKAT_BRAND_PARTS.icon?.length!==2){
+document.getElementById('status').textContent='Aset logo belum lengkap. Unduh ZIP repositori, ekstrak, lalu buka HTML di folder master bersama folder assets.';
+throw new Error('Missing official brand assets');
+}
+const BRAND=Object.freeze({wordmark:window.DARIDEKAT_BRAND_PARTS.wordmark,icon:window.DARIDEKAT_BRAND_PARTS.icon.join('')});
+const LOCK=Object.freeze({wordmark:Object.freeze({x:90,y:172,width:360,height:120}),icon:Object.freeze({x:846,y:160,width:144,height:144})});
+const ids=['title','summary','rubric','cta','address','credit','source'];
+const el=Object.fromEntries([...ids,'guides','stage','status','export-png','export-svg'].map(id=>[id,document.getElementById(id)]));
+const state={illustration:'',illustrationName:''};
+let svgOutput='',lastValidation=[],ready=false;
+const ctx=document.createElement('canvas').getContext('2d');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+function lines(text,font,width){
+ ctx.font=font;
+ const out=[];
+ for(const para of text.trim().split(/\r?\n/)){
+  if(!para.trim()){out.push('');continue}
+  let line='';
+  for(const word of para.trim().split(/\s+/)){
+   if(ctx.measureText(word).width>width) return {lines:[],error:'Ada kata terlalu panjang. Pendekkan kata atau alamatnya.'};
+   const next=line?line+' '+word:word;
+   if(ctx.measureText(next).width<=width)line=next;
+   else{out.push(line);line=word}
+  }
+  out.push(line);
+ }
+ return {lines:out,error:''};
+}
+function textNode(id,list,x,y,size,leading,serif=false,weight=400,color='#242622'){
+ return '<text id="'+id+'" x="'+x+'" y="'+y+'" font-family="'+(serif?'Georgia, serif':'Arial, sans-serif')+'" font-size="'+size+'" font-weight="'+weight+'" fill="'+color+'">'+list.map((s,i)=>'<tspan x="'+x+'" dy="'+(i?leading:0)+'">'+esc(s)+'</tspan>').join('')+'</text>';
+}
+function makeSVG(showGuides=false){
+ let errors=[];
+ let titleSize=88;
+ let title=lines(el.title.value,'600 88px Georgia',900);
+ if(title.lines.length>3){titleSize=80;title=lines(el.title.value,'600 80px Georgia',900)}
+ const summary=lines(el.summary.value,'38px Arial',900);
+ const cta=lines(el.cta.value,'600 56px Georgia',900);
+ if(!el.title.value.trim())errors.push('Isi judul terlebih dahulu.');
+ if(!el.summary.value.trim())errors.push('Isi ringkasannya.');
+ if(title.error)errors.push(title.error);
+ if(title.lines.length>3)errors.push('Judul terlalu panjang. Ringkas menjadi maksimal 3 baris.');
+ if(summary.error)errors.push(summary.error);
+ if(summary.lines.length>3)errors.push('Ringkasan terlalu panjang. Ringkas menjadi maksimal 3 baris.');
+ if(cta.error||cta.lines.length>2)errors.push('Ajakan membaca terlalu panjang.');
+ if(!el.cta.value.trim()||!el.address.value.trim())errors.push('Isi ajakan dan alamat sumber.');
+ ctx.font='34px Arial';if(ctx.measureText(el.address.value).width>900)errors.push('Alamat tampil terlalu panjang; gunakan alamat pendek dan simpan URL lengkap di kolom sumber.');
+ ctx.font='24px Arial';if(ctx.measureText(el.credit.value).width>900)errors.push('Kredit terlalu panjang; singkatkan nama sumber.');
+ ctx.font='500 24px Arial';if(ctx.measureText(el.rubric.value.toUpperCase()).width+Math.max(0,el.rubric.value.length-1)*4>900)errors.push('Label rubrik terlalu panjang.');
+ if(!state.illustration)errors.push('Pilih ilustrasi untuk PNG siap unggah.');
+ if(!el.credit.value.trim())errors.push('Tuliskan kredit visual sesuai sumber.');
+ const artwork=state.illustration
+ ? '<image id="illustration-slot" x="0" y="950" width="1080" height="500" preserveAspectRatio="xMidYMid meet" href="'+state.illustration+'"/>'
+ : '<g id="illustration-slot" fill="none" stroke="#b28a42" opacity=".55"><rect x="90" y="970" width="900" height="450" rx="3" stroke-dasharray="8 12"/><path d="M130 1340 C350 1340 280 1100 500 1200 S760 1300 920 1050" stroke-width="2"/><circle cx="130" cy="1340" r="5" fill="#b28a42"/><circle cx="920" cy="1050" r="5" fill="#b28a42"/><text x="540" y="1170" text-anchor="middle" stroke="none" fill="#706d65" font-family="Arial,sans-serif" font-size="24">GANTI ILUSTRASI</text></g>';
+ const brand='<g id="brand-locked" inkscape:groupmode="layer" inkscape:label="IDENTITAS — TERKUNCI" sodipodi:insensitive="true" pointer-events="none" data-locked="true"><image id="wordmark" x="90" y="172" width="360" height="120" preserveAspectRatio="xMidYMid meet" href="'+BRAND.wordmark+'"/><image id="icon-d" x="846" y="160" width="144" height="144" preserveAspectRatio="xMidYMid meet" href="'+BRAND.icon+'"/></g>';
+ const guides=showGuides?'<g id="guides" pointer-events="none" fill="none" stroke="#487e9c" stroke-width="2" stroke-dasharray="8 8" opacity=".7"><rect x="90" y="150" width="900" height="1550"/><rect x="90" y="150" width="900" height="170"/><rect x="0" y="950" width="1080" height="500"/></g>':'';
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="1080" height="1920" viewBox="0 0 1080 1920" role="img" aria-label="IG Story daridekat"><title>'+esc(el.title.value)+'</title><desc>Template editorial daridekat. Kedua logo terkunci pada posisi standar.</desc><defs><pattern id="paper" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="#706d65" opacity=".035"/></pattern></defs><g id="background" inkscape:groupmode="layer" inkscape:label="LATAR — TERKUNCI" sodipodi:insensitive="true"><rect width="1080" height="1920" fill="#f7f5ee"/><rect width="1080" height="1920" fill="url(#paper)"/></g>'+brand+'<g id="story-content" inkscape:groupmode="layer" inkscape:label="ISI — EDIT DI EDITOR HTML">'+
+ '<text id="rubric" x="90" y="378" font-family="Arial,sans-serif" font-size="24" font-weight="500" letter-spacing="4" fill="#242622">'+esc(el.rubric.value.toUpperCase())+'</text>'+
+ textNode('headline',title.lines,90,490,titleSize,98,true,600)+
+ textNode('summary-copy',summary.lines,90,800,38,52)+artwork+
+ textNode('cta',cta.lines,90,1520,56,66,true,600)+
+ textNode('address',[el.address.value],90,1625,34,46)+
+ textNode('credit',[el.credit.value||'Kredit visual: isi sesuai sumber'],90,1685,24,34,false,400,'#706d65')+'</g>'+guides+'</svg>';
+ return {svg,errors,titleSize,titleLines:title.lines.length,summaryLines:summary.lines.length};
+}
+function render(){
+ const result=makeSVG(el.guides.checked);
+ el.stage.innerHTML=result.svg;
+ svgOutput=makeSVG(false).svg;
+ lastValidation=result.errors;
+ el['export-png'].disabled=!ready||!!result.errors.length;
+ el['export-svg'].disabled=!ready;
+ el.status.className=result.errors.length?'error':'';
+ el.status.textContent=result.errors.length?result.errors.join(' '):'Siap diekspor. Posisi kedua logo tetap terkunci.';
+}
+function download(blob,name){
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function slug(){return el.title.value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,55)||'cerita'}
+function imageReady(src){return new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(new Error('Gambar tidak dapat dibaca.'));i.src=src})}
+function readFile(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error('Berkas gagal dibaca.'));r.readAsDataURL(file)})}
+const safeImage=s=>/^data:image\/(png|jpeg|webp);base64,[a-zA-Z0-9+/=\r\n]+$/.test(s);
+document.getElementById('illustration').addEventListener('change',async event=>{
+ const file=event.target.files[0];if(!file)return;
+ try{
+  if(!['image/png','image/jpeg','image/webp'].includes(file.type))throw new Error('Gunakan PNG, JPG, atau WebP.');
+  if(file.size>12*1024*1024)throw new Error('Ukuran gambar maksimal 12 MB.');
+  const data=await readFile(file);await imageReady(data);
+  state.illustration=data;state.illustrationName=file.name;render();
+ }catch(e){el.status.textContent=e.message;el.status.className='error'}
+});
+document.getElementById('clear-art').addEventListener('click',()=>{state.illustration='';state.illustrationName='';document.getElementById('illustration').value='';render()});
+ids.forEach(id=>el[id].addEventListener('input',render));el.guides.addEventListener('change',render);
+el['export-svg'].addEventListener('click',()=>{
+ const errors=lastValidation.filter(e=>!e.startsWith('Pilih ilustrasi')&&!e.startsWith('Tuliskan kredit'));
+ if(errors.length){el.status.textContent=errors.join(' ');return}
+ download(new Blob([svgOutput],{type:'image/svg+xml;charset=utf-8'}),'daridekat-story-'+slug()+'-master.svg');
+});
+el['export-png'].addEventListener('click',async()=>{
+ if(lastValidation.length||!ready)return;
+ el['export-png'].disabled=true;
+ try{
+  const blob=new Blob([svgOutput],{type:'image/svg+xml;charset=utf-8'});
+  const url=URL.createObjectURL(blob);let image;
+  try{image=await imageReady(url)}finally{URL.revokeObjectURL(url)}
+  const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;
+  canvas.getContext('2d',{colorSpace:'srgb'}).drawImage(image,0,0);
+  const png=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+  if(!png)throw new Error('Ekspor PNG gagal. Coba buka dengan Chrome atau Edge terbaru.');
+  download(png,'daridekat-story-'+slug()+'-01-v1.png');
+  el.status.textContent='PNG 1080 × 1920 berhasil dibuat. Tambahkan stiker tautan di Instagram.';
+ }catch(e){el.status.textContent=e.message;el.status.className='error'}
+ finally{el['export-png'].disabled=!!lastValidation.length}
+});
+document.getElementById('save-project').addEventListener('click',()=>{
+ const project={schema:'daridekat-story-project',version:1,templateVersion:'1.0',content:Object.fromEntries(ids.map(id=>[id,el[id].value])),illustration:state.illustration,illustrationName:state.illustrationName};
+ download(new Blob([JSON.stringify(project,null,2)],{type:'application/json'}),'daridekat-story-'+slug()+'.json');
+});
+document.getElementById('load-project').addEventListener('change',async event=>{
+ const file=event.target.files[0];if(!file)return;
+ try{
+  if(file.size>20*1024*1024)throw new Error('Berkas proyek terlalu besar (maksimal 20 MB).');
+  const data=JSON.parse(await file.text());
+  if(data.schema!=='daridekat-story-project'||data.version!==1||!data.content||Array.isArray(data.content))throw new Error('Format proyek tidak dikenal.');
+  for(const id of ids)if(typeof data.content[id]!=='string'||data.content[id].length>2000)throw new Error('Isi proyek tidak valid.');
+  if(typeof data.illustration!=='string'||(data.illustration&&!safeImage(data.illustration)))throw new Error('Gambar dalam proyek tidak valid.');
+  if(data.illustration)await imageReady(data.illustration);
+  ids.forEach(id=>el[id].value=data.content[id]);
+  state.illustration=data.illustration;state.illustrationName=typeof data.illustrationName==='string'?data.illustrationName:'';
+  document.getElementById('illustration').value='';render();
+ }catch(e){el.status.textContent=e.message;el.status.className='error'}
+ event.target.value='';
+});
+render();
+Promise.all([imageReady(BRAND.wordmark),imageReady(BRAND.icon)]).then(()=>{ready=true;render()}).catch(()=>{el.status.textContent='Aset logo tidak dapat dibaca. Gunakan salinan HTML master yang utuh.';el.status.className='error'});
+</script>
+</body>
+</html>
